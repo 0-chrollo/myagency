@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <title>Unitwebs Agency</title>
 </head>
 <body>
@@ -638,13 +642,279 @@
 
 
 
+<style>
 
 
+  .process {
+    background: #ffffff;
+    padding: 48px 16px;
+  }
+  
+  .process-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  
+  .process-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  
+  .process-title span {
+    color: #157fc5;
+  }
+  
+  .process-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #334155;
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+  
+  .process-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  
+  .process-step {
+    position: relative;
+    padding-top: 68px;
+  }
+  
+  /* Connecting line */
+  .process-step::after {
+    content: "";
+    position: absolute;
+    top: 24.5px;
+    left: 62px;
+    width: calc(100% + 24px - 74px);
+    height: 3px;
+    border-radius: 3px;
+    background: #157fc5;
+  }
+  
+  .process-step:last-child::after {
+    display: none;
+  }
+  
+  /* Icon circle */
+  .step-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background:#157fc5;
+    color: #ffffff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px #eaf2ff;
+    z-index: 1;
+  }
+  
+  .step-text h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #157fc5;
+    margin-bottom: 6px;
+  }
+  
+  .step-text p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  
+  /* Delivery times */
+  .delivery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    margin-top: 36px;
+    text-align: left;
+  }
+  
+  .delivery-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #334155;
+  }
+  
+  .delivery-item i {
+    color: #157fc5;
+    font-size: 18px;
+  }
+  
+  .delivery-item strong {
+    color: #157fc5;
+    font-weight: 800;
+  }
+  
+  /* Info tooltip */
+  .delivery-item {
+    position: relative;
+  }
+  
+  .info-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 2px;
+    color: #267c07;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  
+  .info-tip {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    background: #0e5279;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px 14px;
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    z-index: 5;
+  }
+  
+  .delivery-item:hover .info-tip,
+  .delivery-item.open .info-tip,
+  .info-btn:focus + .info-tip {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  @media (max-width: 800px) {
+    .delivery {
+      flex-direction: column;
+      margin-top: 28px;
+    }
+  
+    .process {
+      padding: 36px 16px;
+    }
+  
+    .process-title {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+  
+    .process-desc {
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+  
+    .process-steps {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  
+    .process-step {
+      padding: 0 0 24px 72px;
+    }
+  
+    .process-step:last-child {
+      padding-bottom: 0;
+    }
+  
+    .process-step::after {
+      top: 62px;
+      left: 24.5px;
+      width: 3px;
+      height: calc(100% - 72px);
+    }
+  
+    .step-text {
+      padding-top: 4px;
+    }
+  }
+  </style>
+  </head>
+  <body>
+  
+  <section class="process">
+    <div class="process-inner">
+      <h2 class="process-title">Our Unique Development <span>Process</span></h2>
+      <p class="process-desc">A unique 4 step process that takes your website from first conversation to live in a few days, not months, built from scratch by a real developers.</p>
+      <ol class="process-steps">
+        <li class="process-step">
+          <span class="step-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+          <div class="step-text">
+            <h3>Discovery</h3>
+            <p>We learn your business, your customers and your goals, then map out exactly what your website needs to do.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="step-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
+          <div class="step-text">
+            <h3>Design and Build</h3>
+            <p>We design and build your website from scratch around your brand, so you see real progress along the way.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="step-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+          <div class="step-text">
+            <h3>Review and Refine</h3>
+            <p>You review it and we refine it until you are happy. Everything is tested on mobile and desktop.</p>
+          </div>
+        </li>
+        <li class="process-step">
+          <span class="step-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
+          <div class="step-text">
+            <h3>Launch and Support</h3>
+            <p>We take your website live, secured with SSL, and stay on hand for edits and support.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="delivery">
+        <div class="delivery-item">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <span><strong>Business Websites:</strong> live in 3 to 5 days</span>
+        </div>
+        <div class="delivery-item">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <span><strong>Management Websites:</strong> live in 5 to 12 days</span>
+          <button type="button" class="info-btn" aria-label="What are Management Websites?" aria-describedby="mgmt-info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button>
+          <span class="info-tip" id="mgmt-info" role="tooltip">A website with its own admin dashboard. Add, edit and remove your listings, stock or records yourself, any time, with no developer needed.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+  (function () {
+    var item = document.querySelector('.info-btn').closest('.delivery-item');
+    item.querySelector('.info-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      item.classList.toggle('open');
+    });
+    document.addEventListener('click', function () {
+      item.classList.remove('open');
+    });
+  })();
+  
+  </script>
 
-
-
-
-
+</body>
+</html>
 
 
 
