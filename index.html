@@ -349,217 +349,229 @@
 
 
 
-
-
 <section class="web-work" id="web-work">
-    <h2 class="ww-title">The <span>businesses</span> we built websites for</h2>
-  
-    <div class="ww-stage" id="wwStage">
-  
-      <div class="ww-slide">
-        <div class="ww-phone"><img src="firstm.png" alt="Website 1 mockup"></div>
-        <a href="#" target="_blank" rel="noopener" class="ww-link ww-blue"><i class="fa-solid fa-link"></i>View website</a>
-      </div>
-  
-      <div class="ww-slide">
-        <div class="ww-phone"><img src="secm.png" alt="Website 2 mockup"></div>
-        <a href="#" target="_blank" rel="noopener" class="ww-link ww-red"><i class="fa-solid fa-link"></i>View website</a>
-      </div>
-  
-      <div class="ww-slide">
-        <div class="ww-phone"><img src="secm.png" alt="Website 3 mockup"></div>
-        <a href="#" target="_blank" rel="noopener" class="ww-link ww-green"><i class="fa-solid fa-link"></i>View website</a>
-      </div>
-  
-      <div class="ww-slide">
-        <div class="ww-phone"><img src="firstm.png" alt="Website 4 mockup"></div>
-        <a href="#" target="_blank" rel="noopener" class="ww-link ww-orange"><i class="fa-solid fa-link"></i>View website</a>
-      </div>
-  
-      <div class="ww-slide">
-        <div class="ww-phone"><img src="firstm.png" alt="Website 5 mockup"></div>
-        <a href="#" target="_blank" rel="noopener" class="ww-link ww-white"><i class="fa-solid fa-link"></i>View website</a>
-      </div>
-  
+  <h2 class="ww-title">The <span>businesses</span> we built websites for</h2>
+
+  <div class="ww-stage" id="wwStage">
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="firstm.png" alt="Website 1 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-blue"><i class="fa-solid fa-link"></i>View website</a>
     </div>
-  
-    <div class="ww-dots" id="wwDots">
-      <button type="button" aria-label="Show website 1"></button>
-      <button type="button" aria-label="Show website 2"></button>
-      <button type="button" aria-label="Show website 3"></button>
-      <button type="button" aria-label="Show website 4"></button>
-      <button type="button" aria-label="Show website 5"></button>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="secm.png" alt="Website 2 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-red"><i class="fa-solid fa-link"></i>View website</a>
     </div>
-  </section >
-  
-  <style>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="secm.png" alt="Website 3 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-green"><i class="fa-solid fa-link"></i>View website</a>
+    </div>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="firstm.png" alt="Website 4 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-orange"><i class="fa-solid fa-link"></i>View website</a>
+    </div>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="firstm.png" alt="Website 5 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-white"><i class="fa-solid fa-link"></i>View website</a>
+    </div>
+
+  </div>
+
+  <div class="ww-dots" id="wwDots">
+    <button type="button" aria-label="Show website 1"></button>
+    <button type="button" aria-label="Show website 2"></button>
+    <button type="button" aria-label="Show website 3"></button>
+    <button type="button" aria-label="Show website 4"></button>
+    <button type="button" aria-label="Show website 5"></button>
+  </div>
+</section>
+
+
+<style>
+  .web-work {
+    padding: 20px 0 40px;
+    background: linear-gradient(90deg, #1473bb 20%, #062d4d 50%);
+    color: #ffffff;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .ww-title {
+    margin: 0 auto 28px;
+    padding: 0 20px;
+    max-width: 760px;
+    font-size: clamp(1.9rem, 6vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  .ww-title span {
+    color: #3baaff; /* the blue word */
+  }
+
+  /* ===== STAGE: all slides stacked in the same spot ===== */
+  .ww-stage {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    padding: 20px 0;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .ww-slide {
+    grid-area: 1 / 1;
+    width: clamp(300px, 45vw, 400px); /* size of the main phone */
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .ww-phone img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 26px;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  /* ===== POSITIONS: main phone in the middle, smaller ones on the sides ===== */
+  /* GAP: smaller translateX number = phones closer together */
+  .ww-slide[data-pos="0"] {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+    cursor: default;
+  }
+
+  .ww-slide[data-pos="-1"] {
+    transform: translateX(-72%) scale(0.8);
+    opacity: 0.85;
+    z-index: 4;
+    pointer-events: auto;
+  }
+
+  .ww-slide[data-pos="1"] {
+    transform: translateX(70%) scale(0.8);
+    opacity: 0.85;
+    z-index: 4;
+    pointer-events: auto;
+  }
+
+  .ww-slide[data-pos="-2"] {
+    transform: translateX(-180%) scale(0.62);
+    opacity: 0.55;
+    z-index: 3;
+    pointer-events: auto;
+  }
+
+  .ww-slide[data-pos="2"] {
+    transform: translateX(70%) scale(0.62);
+    opacity: 0.55;
+    z-index: 3;
+    pointer-events: auto;
+  }
+
+  /* ===== LINKS ===== */
+  .ww-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .ww-link i {
+    margin-right: 8px;
+  }
+
+  .ww-link:hover {
+    transform: translateY(-3px);
+  }
+
+  /* only the main phone's link is clickable, side phones just move to center */
+  .ww-slide:not([data-pos="0"]) .ww-link {
+    pointer-events: none;
+  }
+
+  .ww-blue   { color: #3b8cff; }
+  .ww-red    { color: #ff4d4d; }
+  .ww-green  { color: #22c55e; }
+  .ww-orange { color: #ff8a1f; }
+  .ww-white  { color: #ffffff; }
+
+  /* ===== DOTS ===== */
+  .ww-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .ww-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #5b6b8a;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ww-dots button.active {
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+  }
+
+  /* ===== TABLET ===== */
+  @media (min-width: 768px) {
     .web-work {
-      padding: 20px 0 40px;
-      background: #07090c; /* section background, change to any color or image */
-      color: #ffffff;
-      overflow: hidden;
-      text-align: center;
+      padding: 70px 0 55px;
     }
-  
-    .ww-title {
-      margin: 0 auto 28px;
-      padding: 0 20px;
-      max-width: 760px;
-      font-size: clamp(1.9rem, 6vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      color: #ffffff;
-    }
-  
-    .ww-title span {
-      color: #3baaff; /* the blue word */
-    }
-  
-    /* ===== STAGE: all slides stacked in the same spot ===== */
-    .ww-stage {
-      display: grid;
-      justify-items: center;
-      align-items: center;
-      padding: 20px 0;
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-  
+
     .ww-slide {
-      grid-area: 1 / 1;
-      width: clamp(300px, 45vw, 400px); /* size of the main phone */
-      transition: transform 0.5s ease, opacity 0.5s ease;
-      opacity: 0;
-      pointer-events: none;
-      cursor: pointer;
+      width: clamp(400px, 33vw, 470px);
     }
-  
-  
-  
-    .ww-phone img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 26px;
+
+    .ww-slide[data-pos="-1"] { transform: translateX(-112%) scale(0.82); }
+    .ww-slide[data-pos="1"]  { transform: translateX(112%) scale(0.82); }
+    .ww-slide[data-pos="-2"] { transform: translateX(-200%) scale(0.66); }
+    .ww-slide[data-pos="2"]  { transform: translateX(200%) scale(0.66); }
+  }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width: 1100px) {
+    .ww-slide {
+      width: 340px;
     }
-  
-    /* ===== POSITIONS: main phone in the middle, smaller ones on the sides ===== */
-    /* GAP: smaller translateX number = phones closer together */
-    .ww-slide[data-pos="0"] {
-      transform: translateX(0) scale(1);
-      opacity: 1;
-      z-index: 5;
-      pointer-events: auto;
-      cursor: default;
-    }
-  
-    .ww-slide[data-pos="-1"] {
-      transform: translateX(-72%) scale(0.8);
-      opacity: 0.85;
-      z-index: 4;
-      pointer-events: auto;
-    }
-  
-    .ww-slide[data-pos="1"] {
-      transform: translateX(70%) scale(0.8);
-      opacity: 0.85;
-      z-index: 4;
-      pointer-events: auto;
-    }
-  
-    .ww-slide[data-pos="-2"] {
-      transform: translateX(-180%) scale(0.62);
-      opacity: 0.55;
-      z-index: 3;
-      pointer-events: auto;
-    }
-  
-    .ww-slide[data-pos="2"] {
-      transform: translateX(70%) scale(0.62);
-      opacity: 0.55;
-      z-index: 3;
-      pointer-events: auto;
-    }
-  
-    /* ===== LINKS ===== */
-    .ww-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 1rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.2s ease;
-    }
-  
-    .ww-link i {
-      margin-right: 8px;
-    }
-  
-    .ww-link:hover {
-      transform: translateY(-3px);
-    }
-  
-    /* only the main phone's link is clickable, side phones just move to center */
-    .ww-slide:not([data-pos="0"]) .ww-link {
-      pointer-events: none;
-    }
-  
-    .ww-blue   { color: #3b8cff; }
-    .ww-red    { color: #ff4d4d; }
-    .ww-green  { color: #22c55e; }
-    .ww-orange { color: #ff8a1f; }
-    .ww-white  { color: #ffffff; }
-  
-    /* ===== DOTS ===== */
-    .ww-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      margin-top: 24px;
-    }
-  
-    .ww-dots button {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: #5b6b8a;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-  
-    .ww-dots button.active {
-      width: 16px;
-      height: 16px;
-      background: #ffffff;
-    }
-  
-    /* ===== TABLET ===== */
-    @media (min-width: 768px) {
-      .web-work {
-        padding: 70px 0 55px;
-      }
-  
-      .ww-slide {
-        width: clamp(400px, 33vw, 470px);
-      }
-  
-      .ww-slide[data-pos="-1"] { transform: translateX(-112%) scale(0.82); }
-      .ww-slide[data-pos="1"]  { transform: translateX(112%) scale(0.82); }
-      .ww-slide[data-pos="-2"] { transform: translateX(-200%) scale(0.66); }
-      .ww-slide[data-pos="2"]  { transform: translateX(200%) scale(0.66); }
-    }
-  
-    /* ===== DESKTOP ===== */
-    @media (min-width: 1100px) {
-      .ww-slide {
-        width: 280px;
-      }
-    }
-  </style>
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
   
   <script>
   (function () {
