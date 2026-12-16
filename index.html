@@ -462,8 +462,6 @@
 
 
 
-
-
 <section class="web-work" id="web-work">
   <h2 class="ww-title">The <span>businesses</span> websites we built</h2>
   <p class="ww-desc">A little peek at the lovely brands we've helped bring online. Tap a phone to take a look, we promise they're even prettier up close. </p>
@@ -471,28 +469,43 @@
   <div class="ww-stage" id="wwStage">
 
     <div class="ww-slide">
-      <div class="ww-phone"><img src="firstm.png" alt="Website 1 mockup"></div>
+      <div class="ww-phone"><img src="websites/webs1.webp" alt="Website 1 mockup"></div>
       <a href="#" target="_blank" rel="noopener" class="ww-link ww-blue"><i class="fa-solid fa-link"></i>View website</a>
     </div>
 
     <div class="ww-slide">
-      <div class="ww-phone"><img src="secm.png" alt="Website 2 mockup"></div>
+      <div class="ww-phone"><img src="websites/webs2.webp" alt="Website 2 mockup"></div>
       <a href="#" target="_blank" rel="noopener" class="ww-link ww-red"><i class="fa-solid fa-link"></i>View website</a>
     </div>
 
     <div class="ww-slide">
-      <div class="ww-phone"><img src="secm.png" alt="Website 3 mockup"></div>
+      <div class="ww-phone"><img src="websites/webs3.webp" alt="Website 3 mockup"></div>
       <a href="#" target="_blank" rel="noopener" class="ww-link ww-green"><i class="fa-solid fa-link"></i>View website</a>
     </div>
 
     <div class="ww-slide">
-      <div class="ww-phone"><img src="firstm.png" alt="Website 4 mockup"></div>
+      <div class="ww-phone"><img src="websites/webs4.webp" alt="Website 4 mockup"></div>
       <a href="#" target="_blank" rel="noopener" class="ww-link ww-orange"><i class="fa-solid fa-link"></i>View website</a>
     </div>
 
     <div class="ww-slide">
-      <div class="ww-phone"><img src="firstm.png" alt="Website 5 mockup"></div>
+      <div class="ww-phone"><img src="websites/webs5.webp" alt="Website 5 mockup"></div>
       <a href="#" target="_blank" rel="noopener" class="ww-link ww-white"><i class="fa-solid fa-link"></i>View website</a>
+    </div>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="websites/webs6.webp" alt="Website 5 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-white"><i class="fa-solid fa-link"></i>View website</a>
+    </div>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="websites/webs7.webp" alt="Website 3 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-green"><i class="fa-solid fa-link"></i>View website</a>
+    </div>
+
+    <div class="ww-slide">
+      <div class="ww-phone"><img src="websites/webs8.webp" alt="Website 3 mockup"></div>
+      <a href="#" target="_blank" rel="noopener" class="ww-link ww-green"><i class="fa-solid fa-link"></i>View website</a>
     </div>
 
   </div>
@@ -503,6 +516,10 @@
     <button type="button" aria-label="Show website 3"></button>
     <button type="button" aria-label="Show website 4"></button>
     <button type="button" aria-label="Show website 5"></button>
+    <button type="button" aria-label="Show website 6"></button>
+    <button type="button" aria-label="Show website 7"></button>
+    <button type="button" aria-label="Show website 8"></button>
+
   </div>
 </section>
 
@@ -552,7 +569,7 @@
 
   .ww-slide {
     grid-area: 1 / 1;
-    width: clamp(300px, 45vw, 400px); /* size of the main phone */
+    width: clamp(190px, 52vw, 210px); /* size of the main phone */
     transition: transform 0.5s ease, opacity 0.6s ease;
     opacity: 0;
     pointer-events: none;
@@ -580,28 +597,28 @@
   }
 
   .ww-slide[data-pos="-1"] {
-    transform: translateX(-72%) scale(0.8);
+    transform: translateX(-102%) scale(0.8);
     opacity: 0.85;
     z-index: 4;
     pointer-events: auto;
   }
 
   .ww-slide[data-pos="1"] {
-    transform: translateX(70%) scale(0.8);
+    transform: translateX(102%) scale(0.8);
     opacity: 0.85;
     z-index: 4;
     pointer-events: auto;
   }
 
   .ww-slide[data-pos="-2"] {
-    transform: translateX(-180%) scale(0.62);
+    transform: translateX(-185%) scale(0.62);
     opacity: 0.55;
     z-index: 3;
     pointer-events: auto;
   }
 
   .ww-slide[data-pos="2"] {
-    transform: translateX(70%) scale(0.62);
+    transform: translateX(185%) scale(0.62);
     opacity: 0.55;
     z-index: 3;
     pointer-events: auto;
@@ -669,19 +686,19 @@
     }
 
     .ww-slide {
-      width: clamp(450px, 35vw, 490px);
+      width: clamp(220px, 26vw, 250px);
     }
 
-    .ww-slide[data-pos="-1"] { transform: translateX(-112%) scale(0.82); }
-    .ww-slide[data-pos="1"]  { transform: translateX(112%) scale(0.82); }
-    .ww-slide[data-pos="-2"] { transform: translateX(-200%) scale(0.66); }
-    .ww-slide[data-pos="2"]  { transform: translateX(200%) scale(0.66); }
+    .ww-slide[data-pos="-1"] { transform: translateX(-104%) scale(0.82); }
+    .ww-slide[data-pos="1"]  { transform: translateX(104%) scale(0.82); }
+    .ww-slide[data-pos="-2"] { transform: translateX(-190%) scale(0.66); }
+    .ww-slide[data-pos="2"]  { transform: translateX(190%) scale(0.66); }
   }
 
   /* ===== DESKTOP ===== */
   @media (min-width: 1100px) {
     .ww-slide {
-      width: 340px;
+      width: 230px;
     }
   }
 </style>
@@ -743,8 +760,6 @@
     render();
   })();
   </script>
-
-
 
 
 
