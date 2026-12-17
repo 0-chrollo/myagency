@@ -1461,6 +1461,430 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="agency-faq" id="faq">
+  <div class="af-inner">
+
+    <div class="af-left">
+      <h2 class="af-title">Unique websites. <span>Built to grow</span> with your business.</h2>
+      <p class="af-desc">Every Unitwebs website is custom built from scratch, never a template, and made to scale as your business grows. Trusted by registered businesses across South Africa.</p>
+    </div>
+
+    <div class="af-right">
+      <h3 class="af-side-title">Questions? <span>Answered.</span></h3>
+      <p class="af-side-desc">Quick answers about working with Unitwebs.</p>
+
+      <div class="af-list">
+
+        <div class="af-item open">
+          <button type="button" class="af-q" aria-expanded="true">
+            How much does a website cost?
+            <span class="af-icon" aria-hidden="true"></span>
+          </button>
+          <div class="af-a">
+            <div class="af-a-inner">
+              <p>Business Websites start from R5,499 with no monthly fees. Management Websites start from R949 per month.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-item">
+          <button type="button" class="af-q" aria-expanded="false">
+            How long does it take?
+            <span class="af-icon" aria-hidden="true"></span>
+          </button>
+          <div class="af-a">
+            <div class="af-a-inner">
+              <p>Business Websites go live in 3 to 5 days. Management Websites take 5 to 12 days.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-item">
+          <button type="button" class="af-q" aria-expanded="false">
+            Do you use templates?
+            <span class="af-icon" aria-hidden="true"></span>
+          </button>
+          <div class="af-a">
+            <div class="af-a-inner">
+              <p>Never. Every website is custom built from scratch around your brand, with no templates and no page builders.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-item">
+          <button type="button" class="af-q" aria-expanded="false">
+            Do I own my website?
+            <span class="af-icon" aria-hidden="true"></span>
+          </button>
+          <div class="af-a">
+            <div class="af-a-inner">
+              <p>Yes. You own your domain and your website.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-item">
+          <button type="button" class="af-q" aria-expanded="false">
+            What does the yearly fee cover?
+            <span class="af-icon" aria-hidden="true"></span>
+          </button>
+          <div class="af-a">
+            <div class="af-a-inner">
+              <p>Hosting, SSL, basic edits and support. It renews at R2,799 once a year, from your purchase date.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="af-item">
+          <button type="button" class="af-q" aria-expanded="false">
+            Can my website grow later?
+            <span class="af-icon" aria-hidden="true"></span>
+          </button>
+          <div class="af-a">
+            <div class="af-a-inner">
+              <p>Yes. Because it is built from scratch, new pages, features and integrations can be added without starting over.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .agency-faq {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 16px;
+    font-family: "Manrope", sans-serif;
+    color: #ffffff;
+    /* Change this image to your own */
+    background-image: url("unitwebsbg.webp");
+    background-color: #0e1735;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Dark overlay so text stays readable on any image */
+  .agency-faq::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(7, 14, 39, 0.593) 45%, rgba(2, 16, 25, 0.823) 100%);
+  }
+
+  .agency-faq *,
+  .agency-faq *::before,
+  .agency-faq *::after {
+    box-sizing: border-box;
+  }
+
+  .agency-faq h2,
+  .agency-faq h3,
+  .agency-faq p {
+    margin: 0;
+  }
+
+  .af-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  /* ---------- Left column: centered title and description ---------- */
+  .af-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .af-title {
+    max-width: 760px;
+    font-size: clamp(2rem, 8vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 26px;
+  }
+
+  .af-title span {
+    color: #04acfa;
+  }
+
+  .af-desc {
+    max-width: 560px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #cfe0f5;
+  }
+
+  /* ---------- Right column: title, short description, accordion ---------- */
+  .af-right {
+    background: #157fc5;
+    border-radius: 8px;
+    padding: 30px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .af-side-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+    padding-bottom: 4px;
+  }
+
+  .af-side-title span {
+    color: #07122e;
+    font-size: 0.95rem;
+  }
+
+  .af-side-desc {
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: #e3f1ff;
+    padding-bottom: 10px;
+  }
+
+  .af-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .af-item {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .af-item:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Open item turns into a white card on the blue panel */
+  .af-item.open {
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .af-item.open .af-q {
+    color: #0f172a;
+  }
+
+  .af-item.open .af-a-inner p {
+    color: #334155;
+  }
+
+  .af-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .af-q:focus-visible {
+    outline: 2px solid #07122e;
+    outline-offset: -2px;
+    border-radius: 16px;
+  }
+
+  /* Plus icon that turns into a minus when open */
+  .af-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .af-icon::before,
+  .af-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .af-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .af-item.open .af-icon {
+    background: #157fc5;
+    border-color: #157fc5;
+    transform: rotate(180deg);
+  }
+
+  .af-item.open .af-icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0;
+  }
+
+  /* Smooth open and close */
+  .af-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+  }
+
+  .af-item.open .af-a {
+    grid-template-rows: 1fr;
+  }
+
+  .af-a-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .af-a-inner p {
+    padding: 2px 22px 24px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #cfe0f5;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 768px) {
+    .agency-faq {
+      padding: 72px 24px;
+    }
+
+    .af-side-title {
+      font-size: 1.8rem;
+    }
+
+    .af-right {
+      padding: 36px 28px;
+    }
+  }
+
+  /* ---------- Desktop: 2 columns, 65 / 35 ---------- */
+  @media (min-width: 960px) {
+    .agency-faq {
+      padding: 88px 28px;
+    }
+
+    .af-inner {
+      grid-template-columns: 65fr 35fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .af-left {
+      padding: 0 20px;
+    }
+
+    .af-right {
+      padding: 40px 30px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .af-a,
+    .af-icon,
+    .af-icon::before,
+    .af-icon::after,
+    .af-item {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  var items = document.querySelectorAll('.af-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.af-q');
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      items.forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.af-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="fixed-widgets">
   <a href="https://wa.me/27695306837?text=Hi" class="fw-whatsapp" target="_blank" rel="noopener" aria-label="Chat with Global Air-Condition on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
