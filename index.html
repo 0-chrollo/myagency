@@ -1385,7 +1385,7 @@
           <p class="uw-renew-foot">One payment a year keeps your site live, secure, maintained and looked after.</p>
         </div>
 
-        <a class="uw-btn" href="#contact">Get the Growth Website</a>
+        <a class="uw-btn" href="#contact">Get Growth Website</a>
       </article>
 
       <!-- Package 2 -->
@@ -1414,7 +1414,7 @@
           <li><i class="fa-solid fa-check"></i>Priority support from a real developer</li>
         </ul>
 
-        <a class="uw-btn" href="#contact">Get the Control Website</a>
+        <a class="uw-btn" href="#contact">Get Control Website</a>
       </article>
 
     </div>
@@ -1871,6 +1871,612 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="site-footer" id="contact">
+  <div class="sf-inner">
+
+    <!-- Usual footer content -->
+    <div class="sf-info">
+      <a href="#" class="sf-brand">Unit<span>webs</span></a>
+      <p class="sf-about">Unique, custom websites built from scratch to grow with your business. Trusted by registered businesses across South Africa.</p>
+
+      <div class="sf-cols">
+        <div class="sf-col">
+          <h4 class="sf-col-title">Quick links</h4>
+          <ul class="sf-list">
+            <li><a href="#">Home</a></li>
+            <li><a href="#web-work">Our work</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="sf-col">
+          <h4 class="sf-col-title">Contact us</h4>
+          <ul class="sf-list">
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:sales@unitwebs.co.za">sales@unitwebs.co.za</a></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+27695306837">+27 69 530 6837</a></li>
+            <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/27695306837" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enquiry form -->
+    <form class="sf-form" action="contact.php" method="post">
+
+      <!-- Shows the package the visitor picked in the pricing section -->
+      <div class="sf-pkg" id="sf-pkg">
+        <span class="sf-pkg-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+        <div class="sf-pkg-text">
+          <span class="sf-pkg-label">Selected package</span>
+          <strong class="sf-pkg-name" id="sf-pkg-name">No package selected</strong>
+          <span class="sf-pkg-price" id="sf-pkg-price">Pick one in our pricing section</span>
+        </div>
+        <a href="#pricing" class="sf-pkg-change" id="sf-pkg-change">Choose</a>
+      </div>
+      <input type="hidden" name="package" id="sf-pkg-input" value="Not selected">
+
+      <h3 class="sf-form-title">Request your quote</h3>
+
+      <div class="sf-grid">
+        <div class="sf-field">
+          <label for="sf-name">Full name</label>
+          <input type="text" id="sf-name" name="name" placeholder="Your name" autocomplete="name" required>
+        </div>
+
+        <div class="sf-field">
+          <label for="sf-business">Business name</label>
+          <input type="text" id="sf-business" name="business" placeholder="Optional" autocomplete="organization">
+        </div>
+
+        <div class="sf-field sf-full sf-email">
+          <label for="sf-email">Email</label>
+          <input type="email" id="sf-email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        </div>
+
+        <div class="sf-field sf-full sf-phone">
+          <label for="sf-phone">WhatsApp number</label>
+          <input type="tel" id="sf-phone" name="whatsapp" placeholder="071 234 5678" autocomplete="tel" required>
+        </div>
+
+        <div class="sf-field sf-full">
+          <label for="sf-message">Message</label>
+          <textarea id="sf-message" name="message" rows="3" placeholder="Tell us about your business and what you need"></textarea>
+        </div>
+      </div>
+
+      <!-- Spam trap: real visitors never see or fill this -->
+      <input type="text" name="website" class="sf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="sf-submit">Send enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <br>
+    </form>
+
+  </div>
+
+  <div class="sf-bottom">
+    <p class="sf-copy">&copy; 2026 Unitwebs. All rights reserved.</p>
+    <p class="sf-tagline">Custom websites. Zero templates. Built to grow.</p>
+  </div>
+</footer>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 16px 0;
+    font-family: "Manrope", sans-serif;
+    color: #ffffff;
+    background: linear-gradient(180deg, #0a1330 0%, #070e27 100%);
+  }
+
+  /* Soft blue glow */
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: -140px;
+    right: -120px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: rgba(4, 172, 250, 0.2);
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .site-footer *,
+  .site-footer *::before,
+  .site-footer *::after {
+    box-sizing: border-box;
+  }
+
+  .site-footer h3,
+  .site-footer h4,
+  .site-footer p,
+  .site-footer ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  .sf-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* On mobile the form comes first, so the package choice lands in view */
+  .sf-form {
+    order: -1;
+  }
+
+  /* ---------- Footer info ---------- */
+  .sf-brand {
+    display: inline-block;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+
+  .sf-brand span {
+    color: #04acfa;
+  }
+
+  .sf-about {
+    max-width: 440px;
+    font-size: 0.97rem;
+    line-height: 1.75;
+    color: #a9bcd8;
+    margin-bottom: 30px;
+  }
+
+  .sf-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sf-col-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #04acfa;
+    margin-bottom: 16px;
+  }
+
+  .sf-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sf-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.97rem;
+    color: #cfe0f5;
+  }
+
+  .sf-list i {
+    width: 18px;
+    text-align: center;
+    color: #04acfa;
+  }
+
+  .sf-list a {
+    color: #cfe0f5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .sf-list a:hover {
+    color: #04acfa;
+  }
+
+  /* ---------- Form card ---------- */
+  .sf-form {
+    background: transparent;
+    color: #ffffff;
+    padding: 0;
+  }
+
+  /* Selected package box */
+  .sf-pkg {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #157fc5, #0e5f99);
+    border-radius: 12px;
+  }
+
+  .sf-pkg-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+  }
+
+  .sf-pkg-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sf-pkg-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #bdeeff;
+  }
+
+  .sf-pkg-name {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .sf-pkg-price {
+    font-size: 0.88rem;
+    color: #e3f1ff;
+  }
+
+  .sf-pkg-change {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #157fc5;
+    text-decoration: none;
+    background: #ffffff;
+    border-radius: 999px;
+    transition: transform 0.2s ease;
+  }
+
+  .sf-pkg-change:hover {
+    transform: translateY(-2px);
+  }
+
+  .sf-form-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  /* Inputs: always 2 columns, on every screen size */
+  .sf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+    margin-bottom: 28px;
+  }
+
+  .sf-field {
+    min-width: 0;
+  }
+
+  .sf-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Field widths match what people type: email is longer, a phone number is short */
+  .sf-email {
+    max-width: 380px;
+  }
+
+  .sf-phone {
+    max-width: 260px;
+  }
+
+  .sf-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #a9bcd8;
+    margin-bottom: 2px;
+  }
+
+  .sf-field input,
+  .sf-field textarea {
+    width: 100%;
+    padding: 8px 0 10px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: transparent;
+    background-image: linear-gradient(#04acfa, #04acfa);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-origin: border-box;
+    background-size: 0 2px;
+    border: 0;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0;
+    outline: none;
+    transition: background-size 0.35s ease;
+  }
+
+  .sf-field textarea {
+    resize: vertical;
+    min-height: 64px;
+  }
+
+  .sf-field input::placeholder,
+  .sf-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .sf-field input:focus,
+  .sf-field textarea:focus {
+    background-size: 100% 2px;
+  }
+
+  /* Keeps browser autofill from turning the inputs light */
+  .sf-field input:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .sf-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .sf-submit {
+    position: relative;
+    overflow: hidden;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f6cab, #058ecd);
+    border: 0;
+    border-radius: 28px;
+
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .sf-submit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -80%;
+    width: 50%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+  }
+
+  .sf-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(4, 172, 250, 0.55);
+  }
+
+  .sf-submit:hover::before {
+    left: 130%;
+  }
+
+  .sf-submit i {
+    font-size: 0.85em;
+    transition: transform 0.25s ease;
+  }
+
+  .sf-submit:hover i {
+    transform: translateX(4px);
+  }
+
+  .sf-note {
+    margin-bottom: 25px;
+    text-align: left;
+    font-size: 0.8rem;
+    color: #8fa6c7;
+  }
+
+  /* ---------- Bottom bar ---------- */
+  .sf-bottom {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 44px auto 0;
+    padding: 22px 0 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .sf-copy,
+  .sf-tagline {
+    font-size: 0.88rem;
+    color: #8fa6c7;
+  }
+
+  .sf-tagline {
+    font-weight: 700;
+  }
+
+  /* Pulse when a package is selected */
+  @keyframes sfPkgFlash {
+    0%   { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(4, 172, 250, 0.7); }
+    100% { transform: scale(1); box-shadow: 0 0 0 18px rgba(4, 172, 250, 0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sf-pkg.flash {
+      animation: sfPkgFlash 0.9s ease-out;
+    }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 520px) {
+    .sf-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 600px) {
+    .site-footer {
+      padding: 64px 24px 0;
+    }
+
+    .sf-form {
+      padding: 0;
+    }
+
+    .sf-grid {
+      gap: 28px 24px;
+    }
+
+    .sf-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 960px) {
+    .site-footer {
+      padding: 80px 28px 0;
+    }
+
+    .sf-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sf-form {
+      order: 0;
+      width: 100%;
+      max-width: 500px;
+      justify-self: end;
+      padding: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-field input,
+    .sf-field textarea,
+    .sf-submit,
+    .sf-submit::before,
+    .sf-submit i,
+    .sf-pkg-change {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+/* Fills the "Selected package" box when a package button with data-package is clicked */
+(function () {
+  var box = document.getElementById('sf-pkg');
+  var name = document.getElementById('sf-pkg-name');
+  var price = document.getElementById('sf-pkg-price');
+  var input = document.getElementById('sf-pkg-input');
+  var change = document.getElementById('sf-pkg-change');
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-package]');
+    if (!btn) return;
+    name.textContent = btn.dataset.package;
+    price.textContent = btn.dataset.price;
+    input.value = btn.dataset.package + ' (' + btn.dataset.price + ')';
+    change.textContent = 'Change';
+    box.classList.remove('flash');
+    void box.offsetWidth;
+    box.classList.add('flash');
+  });
+})();
+</script>
 
 
 
