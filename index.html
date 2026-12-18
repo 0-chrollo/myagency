@@ -1258,19 +1258,6 @@
   }
   .uw-pricing .uw-note i{color:rgb(189,6,6); margin-right:6px}
   
-  /* limited-time offer: old price scratched and small, new price big */
-  .uw-pricing .uw-badge-offer{background:rgb(189,6,6)}
-  .uw-pricing .uw-was{
-    flex-basis:100%; font-size:1rem; font-weight:700; color:#8a94ad; line-height:1.2;
-    text-decoration:line-through; text-decoration-color:rgb(189,6,6); text-decoration-thickness:2px;
-  }
-  .uw-pricing .uw-sale .uw-amount{font-size:2.9rem; color:#1473bb}
-  .uw-pricing .uw-renew-price s{
-    font-size:.85rem; font-weight:600; color:#c9d8ff; margin-right:6px;
-    text-decoration-color:#ff8a8a; text-decoration-thickness:2px;
-  }
-  .uw-pricing .uw-renew-price .uw-renew-new{font-size:1.7rem}
-  
   /* feature list with Font Awesome icons */
   .uw-pricing .uw-list{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:10px}
   .uw-pricing .uw-list li{position:relative; padding-left:30px; font-size:.9rem; line-height:1.45; color:#0f1b3d; min-height:24px}
@@ -1330,7 +1317,6 @@
     .uw-pricing .uw-card{padding:32px 28px 28px}
     .uw-pricing .uw-card h3{font-size:1.35rem}
     .uw-pricing .uw-amount{font-size:2.8rem}
-    .uw-pricing .uw-sale .uw-amount{font-size:3.3rem}
     .uw-pricing .uw-monthly .uw-amount{font-size:1.8rem}
     .uw-pricing .uw-list li{font-size:.95rem}
     .uw-pricing .uw-trust{grid-template-columns:repeat(4,1fr); max-width:none}
@@ -1357,14 +1343,11 @@
   
         <!-- Package 1 -->
         <article class="uw-card">
-          <span class="uw-badge uw-badge-offer"><i class="fa-solid fa-tag"></i>Special price until 25 December</span>
-  
           <h3>Growth Website</h3>
           <p class="uw-for">A custom website built to get your business found on Google and turn visitors into enquiries.</p>
   
-          <div class="uw-price uw-sale">
-            <span class="uw-was">R6,499</span>
-            <span class="uw-amount">R3,499</span>
+          <div class="uw-price">
+            <span class="uw-amount">R6,499</span>
             <span class="uw-per">once-off setup fee</span>
           </div>
           <div class="uw-note"><i class="fa-solid fa-ban"></i>No monthly fees. Ever.</div>
@@ -1385,7 +1368,7 @@
               <div class="uw-renew-ico" aria-hidden="true"><i class="fa-solid fa-rotate"></i></div>
               <div>
                 <p class="uw-renew-title">Yearly renewal, not monthly</p>
-                <p class="uw-renew-price"><s>R2,849</s><span class="uw-renew-new">R500</span> <small>once a year</small></p>
+                <p class="uw-renew-price">R2,849 <small>once a year</small></p>
               </div>
             </div>
             <ul class="uw-renew-chips">
@@ -1444,34 +1427,6 @@
     </div>
   </section>
 <!-- ===== PACKAGES SECTION HTML: copy to here ===== -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
