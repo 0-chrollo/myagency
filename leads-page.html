@@ -684,7 +684,11 @@ animation: fw-pulse 2s ease-out infinite;
 <!-- BLOCK A: replace your whole <form> with this one                    -->
 <!-- ================================================================== -->
 
-<form class="sf-form" action="https://formsubmit.co/sales@unitwebs.co.za" method="POST">
+<!-- ================================================================== -->
+<!-- BLOCK A: replace your whole <form> with this one                    -->
+<!-- ================================================================== -->
+
+<form class="sf-form" action="https://formsubmit.co/sales@unitwebs.co.za" method="POST" target="sfFrame">
 
   <!-- Shows the package the visitor picked in the pricing section -->
   <div class="sf-pkg" id="sf-pkg">
@@ -755,6 +759,9 @@ animation: fw-pulse 2s ease-out infinite;
   <br>
   <p class="sf-note">Your details are only used to reply to your enquiry.</p>
 </form>
+
+<!-- Hidden frame: the form sends into this, so the visitor never leaves your page -->
+<iframe name="sfFrame" title="Form submission" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
 
 
 
@@ -957,34 +964,29 @@ animation: fw-pulse 2s ease-out infinite;
   }
 </style>
 
-<!-- Sends the form in the background, then opens the popup. If anything fails, it falls back to a normal submit. -->
+<!-- The form sends in the background (hidden frame). This opens the popup straight away. -->
 <script>
 (function () {
   var form = document.querySelector('.sf-form');
-  var btn = form.querySelector('.sf-submit');
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    btn.disabled = true;
-
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d.success !== true && d.success !== 'true') throw 0;
-        if (window.fbq) fbq('track', 'Lead');
-        form.reset();
-        btn.disabled = false;
-        location.hash = 'sent';
-      })
-      .catch(function () { form.submit(); });
+  form.addEventListener('submit', function () {
+    if (window.fbq) fbq('track', 'Lead');
+    location.hash = 'sent';
+    setTimeout(function () { form.reset(); }, 300);
   });
 })();
 </script>
+
+
+
+
   </div>
+
+
+
+
+
+
+  
 
   <div class="sf-bottom">
     <p class="sf-copy">&copy; 2026 Unitwebs. All rights reserved.</p>
