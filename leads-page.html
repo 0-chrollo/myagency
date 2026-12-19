@@ -907,63 +907,62 @@ animation: fw-pulse 2s ease-out infinite;
     var popupClose = popup && popup.querySelector('.sf-pop-x');
     var formMsg = document.getElementById('sfFormMsg');
     var sentTime = document.getElementById('sfSentTime');
-    var GIVE_UP_AFTER = 8000;
   
     if (!form || !popup) return;
   
+    var isSubmitting = false;
+  
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (isSubmitting) return;
+      isSubmitting = true;
+  
       var sendBtn = form.querySelector('button[type="submit"]');
       var btnHTML = sendBtn ? sendBtn.innerHTML : '';
   
-      if (formMsg) formMsg.hidden = true;
+      if (formMsg) {
+        formMsg.hidden = true;
+        formMsg.textContent = '';
+      }
       if (sendBtn) {
         sendBtn.disabled = true;
         sendBtn.textContent = 'Sending...';
       }
-  
       if (sentTime) {
         sentTime.value = new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg' });
       }
-  
-      var controller = new AbortController();
-      var timer = setTimeout(function () { controller.abort(); }, GIVE_UP_AFTER);
   
       try {
         var endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
         var res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: new FormData(form),
-          signal: controller.signal
+          body: new FormData(form)
         });
-        var data = await res.json();
   
-        if (String(data.success) === 'true') {
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+  
+        var data = await res.json();
+        if (data && (data.success === true || String(data.success) === 'true')) {
           form.reset();
           popup.classList.add('is-open');
           if (popupBtn) popupBtn.focus();
         } else {
-          form.submit();
-          return;
+          throw new Error((data && data.message) || 'Submission rejected');
         }
       } catch (err) {
-        if (err && err.name === 'AbortError') {
-          if (formMsg) {
-            formMsg.textContent = 'This is taking too long. Please try again.';
-            formMsg.hidden = false;
-          }
-        } else {
-          form.submit();
-          return;
+        if (formMsg) {
+          formMsg.textContent = 'Could not confirm delivery. Please try again or message us on WhatsApp.';
+          formMsg.hidden = false;
         }
       } finally {
-        clearTimeout(timer);
-      }
-  
-      if (sendBtn) {
-        sendBtn.disabled = false;
-        sendBtn.innerHTML = btnHTML;
+        isSubmitting = false;
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = btnHTML;
+        }
       }
     });
   
@@ -975,6 +974,11 @@ animation: fw-pulse 2s ease-out infinite;
     if (popupClose) popupClose.addEventListener('click', closePopup);
     popup.addEventListener('click', function (e) {
       if (e.target === popup) closePopup();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('is-open')) {
+        closePopup();
+      }
     });
   })();
   </script>
