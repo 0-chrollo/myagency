@@ -696,8 +696,7 @@ animation: fw-pulse 2s ease-out infinite;
   <input type="hidden" name="package" value="Growth Website (R6,499)">
   <input type="hidden" name="source" value="Meta ad landing page">
 
-  <!-- Email settings (FormSubmit). _next = where the visitor lands after sending; #sent opens the popup -->
-  <input type="hidden" name="_next" value="https://www.unitwebs.co.za/website-offer.html#sent">
+  <!-- Email settings (FormSubmit) -->
   <input type="hidden" name="_subject" value="New Growth Website enquiry (R6,499)">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
@@ -956,8 +955,33 @@ animation: fw-pulse 2s ease-out infinite;
   }
 </style>
 
-<!-- Optional: tells Meta a lead happened (only does something if your Pixel is installed) -->
-<script>if (location.hash === '#sent' && window.fbq) fbq('track', 'Lead');</script>
+<!-- Sends the form in the background, then opens the popup. If anything fails, it falls back to a normal submit. -->
+<script>
+(function () {
+  var form = document.querySelector('.sf-form');
+  var btn = form.querySelector('.sf-submit');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success !== true && d.success !== 'true') throw 0;
+        if (window.fbq) fbq('track', 'Lead');
+        form.reset();
+        btn.disabled = false;
+        location.hash = 'sent';
+      })
+      .catch(function () { form.submit(); });
+  });
+})();
+</script>
   </div>
 
   <div class="sf-bottom">
