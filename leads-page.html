@@ -684,7 +684,7 @@ animation: fw-pulse 2s ease-out infinite;
 <!-- BLOCK A: replace your whole <form> with this one                    -->
 <!-- ================================================================== -->
 
-<form class="sf-form" action="https://formsubmit.co/sales@unitwebs.co.za" method="POST">
+<form class="sf-form" action="https://formsubmit.co/sales@unitwebs.co.za" method="POST" target="sf-frame">
 
   <!-- Shows the package the visitor picked in the pricing section -->
   <div class="sf-pkg" id="sf-pkg">
@@ -704,6 +704,8 @@ animation: fw-pulse 2s ease-out infinite;
   <input type="hidden" name="_captcha" value="false">
 
   <h3 class="sf-form-title">Request your quote</h3>
+  <br>
+  <br>
 
   <div class="sf-grid">
     <div class="sf-field">
@@ -746,12 +748,15 @@ animation: fw-pulse 2s ease-out infinite;
   </div>
 
   <!-- Spam trap: hidden from real visitors -->
-  <input type="text" name="_honey" class="sf-hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
   <button type="submit" class="sf-submit">Send enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-  <p class="sf-error" role="alert" style="display:none;color:#b91c1c;margin:10px 0 0;font-size:0.9rem;"></p>
+  <br>
+  <br>
   <p class="sf-note">Your details are only used to reply to your enquiry.</p>
 </form>
+
+<iframe name="sf-frame" style="display:none"></iframe>
 
 <div class="sf-pop" id="sent" role="dialog" aria-modal="true" aria-labelledby="sfPopTitle">
   <div class="sf-pop-card">
@@ -772,6 +777,10 @@ animation: fw-pulse 2s ease-out infinite;
 </div>
 
 <style>
+  .sf-form-title {
+    margin: 0 0 18px;
+  }
+
   .sf-pop {
     position: fixed;
     inset: 0;
@@ -886,90 +895,40 @@ animation: fw-pulse 2s ease-out infinite;
 </style>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
   var form = document.querySelector('.sf-form');
+  var frame = document.querySelector('iframe[name="sf-frame"]');
   var popup = document.getElementById('sent');
-  if (!form || !popup) return;
+  var btn = form && form.querySelector('.sf-submit');
+  var sent = false;
 
-  var btn = form.querySelector('.sf-submit');
-  var errorBox = form.querySelector('.sf-error');
-  var originalBtnHTML = btn ? btn.innerHTML : '';
+  if (!form || !frame || !popup) return;
 
-  function openPopup() {
+  form.addEventListener('submit', function () {
+    sent = true;
+    if (btn) btn.disabled = true;
+  });
+
+  frame.addEventListener('load', function () {
+    if (!sent) return;
+    sent = false;
+    form.reset();
+    if (btn) btn.disabled = false;
     popup.classList.add('is-open');
-  }
-
-  function closePopup() {
-    popup.classList.remove('is-open');
-  }
-
-  function showError(msg) {
-    if (!errorBox) return;
-    errorBox.textContent = msg;
-    errorBox.style.display = 'block';
-  }
-
-  function clearError() {
-    if (!errorBox) return;
-    errorBox.textContent = '';
-    errorBox.style.display = 'none';
-  }
-
-  popup.querySelectorAll('.sf-pop-x, .sf-pop-btn').forEach(function (el) {
-    el.addEventListener('click', closePopup);
   });
 
   popup.addEventListener('click', function (e) {
-    if (e.target === popup) closePopup();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && popup.classList.contains('is-open')) {
-      closePopup();
+    if (e.target === popup || e.target.closest('.sf-pop-x, .sf-pop-btn')) {
+      popup.classList.remove('is-open');
     }
   });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    clearError();
-
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-    }
-
-    var endpoint = form.action.indexOf('/ajax/') !== -1
-      ? form.action
-      : form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-
-    fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (d) {
-        if (!d || (d.success !== true && d.success !== 'true')) {
-          throw new Error((d && d.message) || 'Could not send enquiry');
-        }
-        form.reset();
-        openPopup();
-      })
-      .catch(function () {
-        showError('Could not send right now. Please check your connection or message us on WhatsApp.');
-      })
-      .finally(function () {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = originalBtnHTML;
-        }
-      });
-  });
-});
+})();
 </script>
+
+
+
+
+
   </div>
 
   <div class="sf-bottom">
