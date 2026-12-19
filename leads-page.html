@@ -681,249 +681,303 @@ animation: fw-pulse 2s ease-out infinite;
 
     <!-- Enquiry form -->
    <!-- ================================================================== -->
-<!-- BLOCK A: replace your whole <form> with this one                    -->
-<!-- ================================================================== -->
+   <form class="sf-form" action="https://formsubmit.co/sales@unitwebs.co.za" method="POST">
 
-<form class="sf-form" action="https://formsubmit.co/sales@unitwebs.co.za" method="POST" target="sf-frame">
-
-  <!-- Shows the package the visitor picked in the pricing section -->
-  <div class="sf-pkg" id="sf-pkg">
-    <span class="sf-pkg-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
-    <div class="sf-pkg-text">
-      <span class="sf-pkg-label">Your package</span>
-      <strong class="sf-pkg-name">Growth Website</strong>
-      <span class="sf-pkg-price">R6,499 once-off. No monthly fees.</span>
-    </div>
-  </div>
-  <input type="hidden" name="package" value="Growth Website (R6,499)">
-  <input type="hidden" name="source" value="Meta ad landing page">
-
-  <!-- Email settings (FormSubmit) -->
-  <input type="hidden" name="_subject" value="New Growth Website enquiry (R6,499)">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-
-  <h3 class="sf-form-title">Request your quote</h3>
-  <br>
-  <br>
-
-  <div class="sf-grid">
-    <div class="sf-field">
-      <label for="sf-name">Full name</label>
-      <input type="text" id="sf-name" name="name" placeholder="Your name" autocomplete="name" required>
-    </div>
-
-    <div class="sf-field">
-      <label for="sf-business">Business name</label>
-      <input type="text" id="sf-business" name="business" placeholder="Your business" autocomplete="organization" required>
-    </div>
-
-    <div class="sf-field sf-full sf-email">
-      <label for="sf-email">Email</label>
-      <input type="email" id="sf-email" name="email" placeholder="you@email.com" autocomplete="email" required>
-    </div>
-
-    <div class="sf-field sf-full sf-phone">
-      <label for="sf-phone">WhatsApp number</label>
-      <input type="tel" id="sf-phone" name="whatsapp" placeholder="071 234 5678" autocomplete="tel" required>
-    </div>
-
-    <div class="sf-field sf-full">
-      <label for="sf-launch">When do you want to launch?</label>
-      <div class="sf-select">
-        <select id="sf-launch" name="launch" required>
-          <option value="" disabled selected>Select one</option>
-          <option>This week</option>
-          <option>This month</option>
-          <option>In 1 to 3 months</option>
-          <option>Just exploring</option>
-        </select>
+    <!-- Shows the package the visitor picked in the pricing section -->
+    <div class="sf-pkg" id="sf-pkg">
+      <span class="sf-pkg-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+      <div class="sf-pkg-text">
+        <span class="sf-pkg-label">Your package</span>
+        <strong class="sf-pkg-name">Growth Website</strong>
+        <span class="sf-pkg-price">R6,499 once-off. No monthly fees.</span>
       </div>
     </div>
-
-    <div class="sf-field sf-full">
-      <label for="sf-message">Message</label>
-      <textarea id="sf-message" name="message" rows="3" placeholder="Tell us about your business and what you need"></textarea>
+    <input type="hidden" name="package" value="Growth Website (R6,499)">
+    <input type="hidden" name="source" value="Meta ad landing page">
+    <input type="hidden" name="Sent Time" id="sfSentTime">
+  
+    <!-- Email settings (FormSubmit) -->
+    <input type="hidden" name="_subject" value="New Growth Website enquiry (R6,499)">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+  
+    <h3 class="sf-form-title">Request your quote</h3>
+  
+    <div class="sf-grid">
+      <div class="sf-field">
+        <label for="sf-name">Full name</label>
+        <input type="text" id="sf-name" name="name" placeholder="Your name" autocomplete="name" required>
+      </div>
+  
+      <div class="sf-field">
+        <label for="sf-business">Business name</label>
+        <input type="text" id="sf-business" name="business" placeholder="Your business" autocomplete="organization" required>
+      </div>
+  
+      <div class="sf-field sf-full sf-email">
+        <label for="sf-email">Email</label>
+        <input type="email" id="sf-email" name="email" placeholder="you@email.com" autocomplete="email" required>
+      </div>
+  
+      <div class="sf-field sf-full sf-phone">
+        <label for="sf-phone">WhatsApp number</label>
+        <input type="tel" id="sf-phone" name="whatsapp" placeholder="071 234 5678" autocomplete="tel" required>
+      </div>
+  
+      <div class="sf-field sf-full">
+        <label for="sf-launch">When do you want to launch?</label>
+        <div class="sf-select">
+          <select id="sf-launch" name="launch" required>
+            <option value="" disabled selected>Select one</option>
+            <option>This week</option>
+            <option>This month</option>
+            <option>In 1 to 3 months</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+      </div>
+  
+      <div class="sf-field sf-full">
+        <label for="sf-message">Message</label>
+        <textarea id="sf-message" name="message" rows="3" placeholder="Tell us about your business and what you need"></textarea>
+      </div>
+    </div>
+  
+    <!-- Spam trap: hidden from real visitors -->
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  
+    <button type="submit" class="sf-submit">Send enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    <p id="sfFormMsg" role="alert" hidden></p>
+    <p class="sf-note">Your details are only used to reply to your enquiry.</p>
+  </form>
+  
+  <div class="sf-pop" id="sent" role="dialog" aria-modal="true" aria-labelledby="sfPopTitle">
+    <div class="sf-pop-card">
+      <button type="button" class="sf-pop-x" aria-label="Close">&times;</button>
+  
+      <div class="sf-pop-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+  
+      <h3 id="sfPopTitle">Enquiry sent!</h3>
+      <p class="sf-pop-text">Thanks, we have your details and will reply soon on WhatsApp or email.</p>
+      <p class="sf-pop-pkg">Growth Website, R6,499</p>
+  
+      <button type="button" class="sf-pop-btn" id="sfPopBtn">Done</button>
     </div>
   </div>
-
-  <!-- Spam trap: hidden from real visitors -->
-  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-  <button type="submit" class="sf-submit">Send enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-  <br>
-  <br>
-  <p class="sf-note">Your details are only used to reply to your enquiry.</p>
-</form>
-
-<iframe name="sf-frame" style="display:none"></iframe>
-
-<div class="sf-pop" id="sent" role="dialog" aria-modal="true" aria-labelledby="sfPopTitle">
-  <div class="sf-pop-card">
-    <button type="button" class="sf-pop-x" aria-label="Close">&times;</button>
-
-    <div class="sf-pop-check" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-    </div>
-
-    <h3 id="sfPopTitle">Enquiry sent!</h3>
-    <p class="sf-pop-text">Thanks, we have your details and will reply soon on WhatsApp or email.</p>
-    <p class="sf-pop-pkg">Growth Website, R6,499</p>
-
-    <button type="button" class="sf-pop-btn">Done</button>
-  </div>
-</div>
-
-<style>
-  .sf-form-title {
-    margin: 0 0 18px;
-  }
-
-  .sf-pop {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  .sf-pop.is-open {
-    display: flex;
-  }
-
-  .sf-pop *,
-  .sf-pop *::before,
-  .sf-pop *::after {
-    box-sizing: border-box;
-  }
-
-  .sf-pop-card {
-    position: relative;
-    width: 100%;
-    max-width: 380px;
-    padding: 36px 24px 28px;
-    text-align: center;
-    color: #111827;
-    background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-  }
-
-  .sf-pop-x {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    width: 32px;
-    height: 32px;
-    border: 0;
-    background: transparent;
-    font-size: 24px;
-    line-height: 1;
-    color: #6b7280;
-    cursor: pointer;
-  }
-
-  .sf-pop-x:hover {
-    color: #111827;
-  }
-
-  .sf-pop-check {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    color: #16a34a;
-    background: #dcfce7;
-  }
-
-  .sf-pop-check svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .sf-pop-card h3 {
-    margin: 0 0 8px;
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #111827;
-  }
-
-  .sf-pop-text {
-    margin: 0 0 14px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: #4b5563;
-  }
-
-  .sf-pop-pkg {
-    display: inline-block;
-    margin: 0 0 22px;
-    padding: 5px 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #0369a1;
-    background: #e0f2fe;
-    border-radius: 999px;
-  }
-
-  .sf-pop-btn {
-    display: inline-block;
-    width: 100%;
-    padding: 12px 24px;
-    border: 0;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #ffffff;
-    background: #157fc5;
-    cursor: pointer;
-  }
-
-  .sf-pop-btn:hover {
-    background: #116aa6;
-  }
-</style>
-
-<script>
-(function () {
-  var form = document.querySelector('.sf-form');
-  var frame = document.querySelector('iframe[name="sf-frame"]');
-  var popup = document.getElementById('sent');
-  var btn = form && form.querySelector('.sf-submit');
-  var sent = false;
-
-  if (!form || !frame || !popup) return;
-
-  form.addEventListener('submit', function () {
-    sent = true;
-    if (btn) btn.disabled = true;
-  });
-
-  frame.addEventListener('load', function () {
-    if (!sent) return;
-    sent = false;
-    form.reset();
-    if (btn) btn.disabled = false;
-    popup.classList.add('is-open');
-  });
-
-  popup.addEventListener('click', function (e) {
-    if (e.target === popup || e.target.closest('.sf-pop-x, .sf-pop-btn')) {
+  
+  <style>
+    .sf-form-title {
+      margin: 0 0 18px;
+    }
+  
+    #sfFormMsg {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #d62828;
+    }
+  
+    .sf-submit:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+  
+    .sf-pop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: rgba(0, 0, 0, 0.5);
+    }
+  
+    .sf-pop.is-open {
+      display: flex;
+    }
+  
+    .sf-pop *,
+    .sf-pop *::before,
+    .sf-pop *::after {
+      box-sizing: border-box;
+    }
+  
+    .sf-pop-card {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      padding: 36px 24px 28px;
+      text-align: center;
+      color: #111827;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+  
+    .sf-pop-x {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      font-size: 24px;
+      line-height: 1;
+      color: #6b7280;
+      cursor: pointer;
+    }
+  
+    .sf-pop-x:hover {
+      color: #111827;
+    }
+  
+    .sf-pop-check {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #16a34a;
+      background: #dcfce7;
+    }
+  
+    .sf-pop-check svg {
+      width: 28px;
+      height: 28px;
+    }
+  
+    .sf-pop-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #111827;
+    }
+  
+    .sf-pop-text {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+  
+    .sf-pop-pkg {
+      display: inline-block;
+      margin: 0 0 22px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border-radius: 999px;
+    }
+  
+    .sf-pop-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #157fc5;
+      cursor: pointer;
+    }
+  
+    .sf-pop-btn:hover {
+      background: #116aa6;
+    }
+  </style>
+  
+  <script>
+  (function () {
+    var form = document.querySelector('.sf-form');
+    var popup = document.getElementById('sent');
+    var popupBtn = document.getElementById('sfPopBtn');
+    var popupClose = popup && popup.querySelector('.sf-pop-x');
+    var formMsg = document.getElementById('sfFormMsg');
+    var sentTime = document.getElementById('sfSentTime');
+    var GIVE_UP_AFTER = 8000;
+  
+    if (!form || !popup) return;
+  
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var sendBtn = form.querySelector('button[type="submit"]');
+      var btnHTML = sendBtn ? sendBtn.innerHTML : '';
+  
+      if (formMsg) formMsg.hidden = true;
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Sending...';
+      }
+  
+      if (sentTime) {
+        sentTime.value = new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg' });
+      }
+  
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, GIVE_UP_AFTER);
+  
+      try {
+        var endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+        var res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
+          signal: controller.signal
+        });
+        var data = await res.json();
+  
+        if (String(data.success) === 'true') {
+          form.reset();
+          popup.classList.add('is-open');
+          if (popupBtn) popupBtn.focus();
+        } else {
+          form.submit();
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          if (formMsg) {
+            formMsg.textContent = 'This is taking too long. Please try again.';
+            formMsg.hidden = false;
+          }
+        } else {
+          form.submit();
+          return;
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+  
+      if (sendBtn) {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = btnHTML;
+      }
+    });
+  
+    function closePopup() {
       popup.classList.remove('is-open');
     }
-  });
-})();
-</script>
+  
+    if (popupBtn) popupBtn.addEventListener('click', closePopup);
+    if (popupClose) popupClose.addEventListener('click', closePopup);
+    popup.addEventListener('click', function (e) {
+      if (e.target === popup) closePopup();
+    });
+  })();
+  </script>
 
 
 
