@@ -749,6 +749,7 @@ animation: fw-pulse 2s ease-out infinite;
   <input type="text" name="_honey" class="sf-hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
   <button type="submit" class="sf-submit">Send enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+  <p class="sf-error" role="alert" style="display:none;color:#b91c1c;margin:10px 0 0;font-size:0.9rem;"></p>
   <p class="sf-note">Your details are only used to reply to your enquiry.</p>
 </form>
 
@@ -891,6 +892,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form || !popup) return;
 
   var btn = form.querySelector('.sf-submit');
+  var errorBox = form.querySelector('.sf-error');
   var originalBtnHTML = btn ? btn.innerHTML : '';
 
   function openPopup() {
@@ -899,6 +901,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function closePopup() {
     popup.classList.remove('is-open');
+  }
+
+  function showError(msg) {
+    if (!errorBox) return;
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+  }
+
+  function clearError() {
+    if (!errorBox) return;
+    errorBox.textContent = '';
+    errorBox.style.display = 'none';
   }
 
   popup.querySelectorAll('.sf-pop-x, .sf-pop-btn').forEach(function (el) {
@@ -917,25 +931,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    clearError();
+
     if (btn) {
       btn.disabled = true;
       btn.textContent = 'Sending...';
     }
 
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    var endpoint = form.action.indexOf('/ajax/') !== -1
+      ? form.action
+      : form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+
+    fetch(endpoint, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
       body: new FormData(form)
     })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
       .then(function (d) {
-        if (d.success !== true && d.success !== 'true') throw new Error('Submit failed');
-        if (window.fbq) fbq('track', 'Lead');
+        if (!d || (d.success !== true && d.success !== 'true')) {
+          throw new Error((d && d.message) || 'Could not send enquiry');
+        }
         form.reset();
         openPopup();
       })
       .catch(function () {
-        form.submit();
+        showError('Could not send right now. Please check your connection or message us on WhatsApp.');
       })
       .finally(function () {
         if (btn) {
