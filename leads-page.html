@@ -686,14 +686,16 @@ animation: fw-pulse 2s ease-out infinite;
      UNITWEBS ENQUIRY FORM
 ===================================== -->
 
+
+<!-- UNITWEBS ENQUIRY FORM -->
+
 <form class="sf-form"
       id="sfForm"
       action="https://formsubmit.co/sales@unitwebs.co.za"
-      method="POST">
+      method="POST"
+      target="sfHiddenFrame">
 
-  <!-- PACKAGE INFORMATION -->
   <div class="sf-pkg" id="sf-pkg">
-
     <span class="sf-pkg-icon">
       <i class="fa-solid fa-box-open" aria-hidden="true"></i>
     </span>
@@ -701,161 +703,75 @@ animation: fw-pulse 2s ease-out infinite;
     <div class="sf-pkg-text">
       <span class="sf-pkg-label">Your package</span>
       <strong class="sf-pkg-name">Growth Website</strong>
-      <span class="sf-pkg-price">
-        R6,499 once-off. No monthly fees.
-      </span>
+      <span class="sf-pkg-price">R6,499 once-off. No monthly fees.</span>
     </div>
-
   </div>
 
-  <!-- FORMSUBMIT CONFIGURATION -->
-  <input type="hidden" name="package"
-         value="Growth Website (R6,499)">
-
-  <input type="hidden" name="source"
-         value="Meta ad landing page">
-
-  <input type="hidden" name="_subject"
-         value="New Growth Website Enquiry - Unitwebs">
-
+  <!-- FORMSUBMIT SETTINGS -->
+  <input type="hidden" name="package" value="Growth Website (R6,499)">
+  <input type="hidden" name="source" value="Meta ad landing page">
+  <input type="hidden" name="_subject" value="New Growth Website Enquiry - Unitwebs">
   <input type="hidden" name="_template" value="table">
-
   <input type="hidden" name="_captcha" value="false">
 
-  <input type="hidden" name="_next"
-         value="https://unitwebs.co.za/?enquiry=sent">
-
-
-  <!-- FORM HEADING -->
   <h3 class="sf-form-title">Request your quote</h3>
 
-
-  <!-- FORM FIELDS -->
   <div class="sf-grid">
 
     <div class="sf-field">
-
       <label for="sf-name">Full name</label>
-
-      <input
-        type="text"
-        id="sf-name"
-        name="name"
-        placeholder="Your name"
-        autocomplete="name"
-        required>
-
+      <input type="text" id="sf-name" name="name"
+             placeholder="Your name" autocomplete="name" required>
     </div>
-
 
     <div class="sf-field">
-
       <label for="sf-business">Business name</label>
-
-      <input
-        type="text"
-        id="sf-business"
-        name="business"
-        placeholder="Your business"
-        autocomplete="organization"
-        required>
-
+      <input type="text" id="sf-business" name="business"
+             placeholder="Your business" autocomplete="organization" required>
     </div>
 
-
     <div class="sf-field sf-full">
-
       <label for="sf-email">Email</label>
-
-      <input
-        type="email"
-        id="sf-email"
-        name="email"
-        placeholder="you@email.com"
-        autocomplete="email"
-        required>
-
+      <input type="email" id="sf-email" name="email"
+             placeholder="you@email.com" autocomplete="email" required>
     </div>
 
-
     <div class="sf-field sf-full">
-
       <label for="sf-phone">WhatsApp number</label>
-
-      <input
-        type="tel"
-        id="sf-phone"
-        name="whatsapp"
-        placeholder="071 234 5678"
-        autocomplete="tel"
-        required>
-
+      <input type="tel" id="sf-phone" name="whatsapp"
+             placeholder="071 234 5678" autocomplete="tel" required>
     </div>
 
-
     <div class="sf-field sf-full">
-
       <label for="sf-launch">When do you want to launch?</label>
-
       <div class="sf-select">
-
         <select id="sf-launch" name="launch" required>
-
           <option value="" disabled selected>Select one</option>
-
-          <option value="This week">This week</option>
-
-          <option value="This month">This month</option>
-
-          <option value="In 1 to 3 months">
-            In 1 to 3 months
-          </option>
-
-          <option value="Just exploring">
-            Just exploring
-          </option>
-
+          <option>This week</option>
+          <option>This month</option>
+          <option>In 1 to 3 months</option>
+          <option>Just exploring</option>
         </select>
-
       </div>
-
     </div>
 
-
     <div class="sf-field sf-full">
-
       <label for="sf-message">Message</label>
-
-      <textarea
-        id="sf-message"
-        name="message"
-        rows="3"
-        placeholder="Tell us about your business and what you need"></textarea>
-
+      <textarea id="sf-message" name="message"
+                rows="3"
+                placeholder="Tell us about your business and what you need"></textarea>
     </div>
 
   </div>
 
-
   <!-- SPAM PROTECTION -->
-  <input
-    type="text"
-    name="_honey"
-    style="display:none"
-    tabindex="-1"
-    autocomplete="off"
-    aria-hidden="true">
+  <input type="text" name="_honey"
+         style="display:none" tabindex="-1" autocomplete="off">
 
-
-  <!-- SUBMIT BUTTON -->
-  <button type="submit" class="sf-submit">
-
+  <button type="submit" class="sf-submit" id="sfSubmit">
     Send enquiry
-
     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-
   </button>
-
 
   <p class="sf-note">
     Your details are only used to reply to your enquiry.
@@ -863,118 +779,73 @@ animation: fw-pulse 2s ease-out infinite;
 
 </form>
 
+<!-- HIDDEN SUBMISSION FRAME -->
+<iframe name="sfHiddenFrame"
+        id="sfHiddenFrame"
+        style="display:none"
+        title="Form submission"></iframe>
 
 
-<!-- =====================================
-     SUCCESS POPUP
-===================================== -->
-
+<!-- SUCCESS POPUP -->
 <div class="sf-pop" id="sent">
-
   <div class="sf-pop-card">
 
-    <button
-      type="button"
-      class="sf-pop-x"
-      id="sfPopClose"
-      aria-label="Close">&times;</button>
+    <button type="button" class="sf-pop-x"
+            id="sfPopClose" aria-label="Close">&times;</button>
 
-
-    <div class="sf-pop-check" aria-hidden="true">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round">
-
+    <div class="sf-pop-check">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>
-
       </svg>
-
     </div>
 
-
-    <h3 id="sfPopTitle">Enquiry sent!</h3>
-
+    <h3>Enquiry sent!</h3>
 
     <p class="sf-pop-text">
-      Thank you for choosing Unitwebs.
-      We've received your enquiry and will get back to you
-      soon via WhatsApp or email.
+      Thank you for choosing Unitwebs. We've received your enquiry
+      and will get back to you soon via WhatsApp or email.
     </p>
 
+    <p class="sf-pop-pkg">Growth Website, R6,499</p>
 
-    <p class="sf-pop-pkg">
-      Growth Website, R6,499
-    </p>
-
-
-    <button
-      type="button"
-      class="sf-pop-btn"
-      id="sfPopBtn">
-
+    <button type="button" class="sf-pop-btn" id="sfPopBtn">
       Done
-
     </button>
 
   </div>
-
 </div>
 
 
-
-<!-- =====================================
-     FORM AND POPUP STYLES
-===================================== -->
-
 <style>
-
-/* FORM HEADING */
 
 .sf-form-title {
   margin: 0 0 18px;
 }
 
-
-/* SUBMIT BUTTON */
-
-.sf-submit {
-  cursor: pointer;
+.sf-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
-
-/* POPUP BACKGROUND */
+/* POPUP */
 
 .sf-pop {
   position: fixed;
   inset: 0;
   z-index: 99999;
-
   display: none;
   align-items: center;
   justify-content: center;
-
   padding: 20px;
-
-  font-family: "Manrope", -apple-system,
-               BlinkMacSystemFont, "Segoe UI", sans-serif;
-
+  font-family: "Manrope", sans-serif;
   background: rgba(0, 0, 0, 0.55);
 }
-
-
-/* SHOW POPUP */
 
 .sf-pop.is-open {
   display: flex;
 }
-
-
-/* POPUP BOX */
 
 .sf-pop *,
 .sf-pop *::before,
@@ -984,83 +855,49 @@ animation: fw-pulse 2s ease-out infinite;
 
 .sf-pop-card {
   position: relative;
-
   width: 100%;
   max-width: 380px;
-
   padding: 36px 24px 28px;
-
   text-align: center;
-
   color: #111827;
-  background: #ffffff;
-
+  background: #fff;
   border-radius: 14px;
-
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-
-  animation: sfPopIn 0.25s ease;
+  box-shadow: 0 20px 50px rgba(0,0,0,.18);
+  animation: sfPopIn .25s ease;
 }
 
-
-/* POPUP ANIMATION */
-
 @keyframes sfPopIn {
-
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(12px) scale(.97);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-
 }
-
-
-/* CLOSE BUTTON */
 
 .sf-pop-x {
   position: absolute;
-
   top: 10px;
   right: 12px;
-
   width: 32px;
   height: 32px;
-
   border: 0;
   background: transparent;
-
   font-size: 24px;
-  line-height: 1;
-
   color: #6b7280;
-
   cursor: pointer;
 }
-
-.sf-pop-x:hover {
-  color: #111827;
-}
-
-
-/* SUCCESS ICON */
 
 .sf-pop-check {
   width: 56px;
   height: 56px;
-
   margin: 0 auto 16px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 50%;
-
   color: #16a34a;
   background: #dcfce7;
 }
@@ -1070,68 +907,40 @@ animation: fw-pulse 2s ease-out infinite;
   height: 28px;
 }
 
-
-/* POPUP TITLE */
-
 .sf-pop-card h3 {
   margin: 0 0 8px;
-
   font-size: 1.4rem;
   font-weight: 800;
-
-  color: #111827;
 }
-
-
-/* POPUP MESSAGE */
 
 .sf-pop-text {
   margin: 0 0 14px;
-
-  font-size: 0.95rem;
+  font-size: .95rem;
   line-height: 1.5;
-
   color: #4b5563;
 }
 
-
-/* PACKAGE LABEL */
-
 .sf-pop-pkg {
   display: inline-block;
-
   margin: 0 0 22px;
   padding: 5px 12px;
-
-  font-size: 0.8rem;
+  font-size: .8rem;
   font-weight: 700;
-
   color: #0369a1;
   background: #e0f2fe;
-
   border-radius: 999px;
 }
 
-
-/* DONE BUTTON */
-
 .sf-pop-btn {
-  display: inline-block;
-
   width: 100%;
-
   padding: 12px 24px;
-
   border: 0;
   border-radius: 8px;
-
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: .95rem;
   font-weight: 700;
-
-  color: #ffffff;
+  color: #fff;
   background: #157fc5;
-
   cursor: pointer;
 }
 
@@ -1139,88 +948,99 @@ animation: fw-pulse 2s ease-out infinite;
   background: #116aa6;
 }
 
-
-/* MOBILE */
-
-@media (max-width: 480px) {
-
-  .sf-pop-card {
-    padding: 34px 20px 24px;
-  }
-
-}
-
 </style>
 
-
-
-<!-- =====================================
-     SUCCESS POPUP SCRIPT
-===================================== -->
 
 <script>
 
 (function () {
 
+  const form = document.getElementById('sfForm');
+  const frame = document.getElementById('sfHiddenFrame');
   const popup = document.getElementById('sent');
+  const submitBtn = document.getElementById('sfSubmit');
 
-  if (!popup) return;
+  if (!form || !frame || !popup || !submitBtn) return;
 
+  let submitting = false;
+  let timeout;
 
-  // Check if FormSubmit redirected back successfully
+  const originalButton = submitBtn.innerHTML;
 
-  const params = new URLSearchParams(window.location.search);
+  // Submit without leaving the page
+  form.addEventListener('submit', function (e) {
 
-  if (params.get('enquiry') === 'sent') {
+    e.preventDefault();
 
-    popup.classList.add('is-open');
+    if (submitting || !form.reportValidity()) return;
 
-    // Remove success parameter from URL
+    submitting = true;
 
-    window.history.replaceState(
-      {},
-      document.title,
-      window.location.pathname
-    );
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
 
-  }
+    // Listen for FormSubmit response
+    frame.onload = function () {
 
+      if (!submitting) return;
 
-  // Close popup
+      clearTimeout(timeout);
 
-  function closePopup() {
-    popup.classList.remove('is-open');
-  }
+      form.reset();
 
+      popup.classList.add('is-open');
 
-  document.getElementById('sfPopBtn')
-    .addEventListener('click', closePopup);
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalButton;
 
+      frame.onload = null;
+    };
 
-  document.getElementById('sfPopClose')
-    .addEventListener('click', closePopup);
+    // Submit normally through the hidden iframe
+    form.submit();
 
+    // Prevent endless loading
+    timeout = setTimeout(function () {
 
-  popup.addEventListener('click', function (e) {
+      if (!submitting) return;
 
-    if (e.target === popup) {
-      closePopup();
-    }
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalButton;
+
+      alert('Submission is taking longer than expected. Please check your email before trying again.');
+
+      frame.onload = null;
+
+    }, 20000);
 
   });
 
 
+  // Close popup
+  function closePopup() {
+    popup.classList.remove('is-open');
+  }
+
+  document.getElementById('sfPopBtn')
+    .addEventListener('click', closePopup);
+
+  document.getElementById('sfPopClose')
+    .addEventListener('click', closePopup);
+
+  popup.addEventListener('click', function (e) {
+    if (e.target === popup) closePopup();
+  });
+
   document.addEventListener('keydown', function (e) {
-
-    if (e.key === 'Escape') {
-      closePopup();
-    }
-
+    if (e.key === 'Escape') closePopup();
   });
 
 })();
 
 </script>
+
 
 
 
