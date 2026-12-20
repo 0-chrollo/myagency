@@ -1997,6 +1997,108 @@ Send enquiry
   style="display:none;"></iframe>
 
 
+  <script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+const packageButtons = document.querySelectorAll('.uw-btn[data-package]');
+const packageName = document.getElementById('sf-pkg-name');
+const packagePrice = document.getElementById('sf-pkg-price');
+const packageInput = document.getElementById('sf-pkg-input');
+
+// PACKAGE SELECTION
+packageButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+
+    const name = this.dataset.package;
+    const price = this.dataset.price;
+
+    packageName.textContent = name;
+    packagePrice.textContent = price;
+    packageInput.value = name + ' - ' + price;
+
+  });
+});
+
+// FORM SUBMISSION
+const form = document.getElementById('sfForm');
+const submitButton = document.getElementById('sfSubmit');
+const iframe = document.getElementById('sfHiddenFrame');
+
+if (!form || !submitButton || !iframe) return;
+
+let submitting = false;
+let timeout;
+
+form.addEventListener('submit', function (event) {
+
+  if (submitting) {
+    event.preventDefault();
+    return;
+  }
+
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  submitting = true;
+
+  submitButton.disabled = true;
+  submitButton.innerHTML =
+    'Sending enquiry... <i class="fa-solid fa-spinner fa-spin"></i>';
+
+  let submitted = false;
+
+  iframe.onload = function () {
+
+    if (submitted) return;
+    submitted = true;
+
+    clearTimeout(timeout);
+
+    form.reset();
+
+    packageName.textContent = 'No package selected';
+    packagePrice.textContent = 'Pick one in our pricing section';
+    packageInput.value = 'Not selected';
+
+    submitButton.disabled = false;
+    submitButton.innerHTML =
+      'Send enquiry <i class="fa-solid fa-arrow-right"></i>';
+
+    submitting = false;
+
+    // Show your existing success popup here.
+    if (typeof openSuccessPopup === 'function') {
+      openSuccessPopup();
+    } else {
+      alert('Your enquiry has been submitted. Thank you!');
+    }
+
+  };
+
+  form.submit();
+
+  timeout = setTimeout(function () {
+
+    if (submitted) return;
+
+    submitting = false;
+    submitButton.disabled = false;
+    submitButton.innerHTML =
+      'Send enquiry <i class="fa-solid fa-arrow-right"></i>';
+
+    alert('We could not confirm the submission. Please try again.');
+
+  }, 20000);
+
+});
+
+});
+
+  </script>
+
+
   </div>
 
   <div class="sf-bottom">
