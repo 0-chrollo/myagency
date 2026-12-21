@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unitwebs.co.za/sitemap.xml
